@@ -1,0 +1,25 @@
+name: Unzip dist
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip dist.zip into repo root
+        run: |
+          unzip -o dist.zip -d .
+          rm -f dist.zip
+          ls -la
+      - name: Commit extracted files
+        run: |
+          git config user.name "custommakory"
+          git config user.email "custommakory@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract dist.zip contents into repo root" || echo "nothing to commit"
+          git push
